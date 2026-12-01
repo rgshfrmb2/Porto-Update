@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regia Shafna Rimba - Web Developer Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Geist', 'system-ui', 'sans-serif'],
+                        heading: ['Geist', 'system-ui', 'sans-serif'],
+                        mono: ['"Geist Mono"', 'ui-monospace', 'monospace'],
+                    },
+                    colors: {
+                        bg: 'rgb(var(--bg) / <alpha-value>)',
+                        surface: 'rgb(var(--surface) / <alpha-value>)',
+                        ink: 'rgb(var(--ink) / <alpha-value>)',
+                        muted: 'rgb(var(--muted) / <alpha-value>)',
+                        line: 'rgb(var(--line) / <alpha-value>)',
+                        accent: 'rgb(var(--accent) / <alpha-value>)',
+                        soft: 'rgb(var(--soft) / <alpha-value>)',
+                        primary: { 50: '#eef1ff', 100: '#e0e6ff', 400: '#7d95ff', 500: '#3d5cfa', 600: '#2447f9', 700: '#1a36c9' },
+                        secondary: { 500: '#2447f9', 600: '#2447f9' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --bg: 246 247 249; --surface: 255 255 255; --ink: 15 17 21; --muted: 98 105 117;
+            --line: 227 229 234; --accent: 36 71 249; --soft: 234 239 255;
+            --shadow: 0 1px 2px rgb(15 17 21 / .04), 0 10px 28px -14px rgb(15 17 21 / .14);
+            --shadow-lg: 0 2px 4px rgb(15 17 21 / .05), 0 24px 48px -20px rgb(15 17 21 / .25);
+        }
+        .dark {
+            --bg: 10 11 13; --surface: 19 21 26; --ink: 240 242 245; --muted: 150 157 168;
+            --line: 39 42 50; --accent: 125 149 255; --soft: 26 32 58;
+            --shadow: 0 1px 2px rgb(0 0 0 / .4);
+            --shadow-lg: 0 24px 48px -20px rgb(0 0 0 / .7);
+        }
+        body {
+            font-family: 'Geist', system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        section[id] { scroll-margin-top: 4rem; }
+        ::selection { background: rgb(var(--accent)); color: #fff; }
+
+        /* Cards */
+        .card {
+            background: rgb(var(--surface)); border: 1px solid rgb(var(--line));
+            border-radius: 1rem; box-shadow: var(--shadow);
+        }
+        #portofolio .card, #pendidikan .card { background: rgb(var(--bg)); }
+        .card-hover { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: rgb(var(--accent) / .45); }
+        .icon-box {
+            display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+            width: 2.75rem; height: 2.75rem; border-radius: .75rem;
+            background: rgb(var(--soft)); color: rgb(var(--accent));
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+            height: 2.75rem; padding: 0 1.25rem; border-radius: .75rem;
+            font-size: .875rem; font-weight: 500; transition: all .2s ease;
+        }
+        .btn-primary { background: rgb(var(--ink)); color: rgb(var(--bg)); box-shadow: var(--shadow); }
+        .btn-primary:hover { background: rgb(var(--accent)); color: #fff; transform: translateY(-1px); }
+        .dark .btn-primary:hover { color: rgb(var(--bg)); }
+        .btn-ghost { background: rgb(var(--surface)); border: 1px solid rgb(var(--line)); box-shadow: var(--shadow); }
+        .btn-ghost:hover { border-color: rgb(var(--ink) / .5); transform: translateY(-1px); }
+
+        .eyebrow {
+            display: inline-flex; align-items: center; gap: .6rem;
+            font-size: .875rem; font-weight: 600; color: rgb(var(--accent));
+        }
+        .eyebrow::before { content: ''; width: 1.5rem; height: 2px; border-radius: 2px; background: rgb(var(--accent)); }
+
+        /* Hero */
+        .hero-grid {
+            position: absolute; inset: 0; pointer-events: none;
+            background-image: radial-gradient(rgb(var(--ink) / .13) 1px, transparent 1px);
+            background-size: 22px 22px;
+            -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 25%, #000 20%, transparent 75%);
+            mask-image: radial-gradient(ellipse 75% 60% at 50% 25%, #000 20%, transparent 75%);
+        }
+        .shot {
+            display: block; overflow: hidden; text-align: left;
+            background: rgb(var(--surface)); border: 1px solid rgb(var(--line));
+            border-radius: .875rem; box-shadow: var(--shadow-lg);
+        }
+        .shot-bar { display: flex; gap: .35rem; padding: .6rem .75rem; border-bottom: 1px solid rgb(var(--line)); }
+        .shot-bar i { width: .5rem; height: .5rem; border-radius: 50%; background: rgb(var(--line)); }
+        .float-a { animation: floaty 7s ease-in-out infinite; }
+        .float-b { animation: floaty 8s ease-in-out -3s infinite; }
+        @keyframes floaty { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+        .ping { animation: ping 1.6s cubic-bezier(0, 0, .2, 1) infinite; }
+        @keyframes ping { 75%, 100% { transform: scale(2.4); opacity: 0; } }
+
+        /* Tech marquee */
+        .marquee {
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+        }
+        .marquee-track { display: flex; width: max-content; animation: marquee 32s linear infinite; }
+        .marquee:hover .marquee-track { animation-play-state: paused; }
+        .marquee-track span {
+            margin-right: .75rem; padding: .5rem 1rem; border-radius: 9999px; white-space: nowrap;
+            background: rgb(var(--surface)); border: 1px solid rgb(var(--line));
+            font-size: .875rem; font-weight: 500; color: rgb(var(--muted));
+        }
+        @keyframes marquee { to { transform: translateX(-50%); } }
+
+        /* Project filter (segmented control) */
+        .seg {
+            display: inline-flex; width: fit-content; padding: .25rem; border-radius: .875rem;
+            background: rgb(var(--bg)); border: 1px solid rgb(var(--line));
+        }
+        .ftab {
+            display: inline-flex; align-items: center; gap: .45rem; height: 2.25rem; padding: 0 .9rem;
+            border-radius: .625rem; font-size: .875rem; font-weight: 500; color: rgb(var(--muted)); transition: all .2s;
+        }
+        .ftab span { font-size: .75rem; opacity: .7; }
+        .ftab:hover { color: rgb(var(--ink)); }
+        .ftab[aria-pressed="true"] { background: rgb(var(--surface)); color: rgb(var(--ink)); box-shadow: var(--shadow); }
+        .tag {
+            padding: .25rem .6rem; border-radius: .5rem; font-size: .75rem; font-weight: 500;
+            background: rgb(var(--surface)); border: 1px solid rgb(var(--line)); color: rgb(var(--muted));
+        }
+
+        /* Company switch */
+        .exp-tab {
+            position: relative; flex-shrink: 0; width: 15rem; padding: 1rem 1.1rem 1rem 1.35rem; text-align: left;
+            background: rgb(var(--surface)); border: 1px solid rgb(var(--line)); border-radius: 1rem;
+            transition: all .2s ease;
+        }
+        @media (min-width: 1024px) { .exp-tab { width: 100%; } }
+        .exp-tab::before {
+            content: ''; position: absolute; left: .55rem; top: 1rem; bottom: 1rem; width: 3px; border-radius: 3px;
+            background: rgb(var(--line)); transition: background .2s;
+        }
+        .exp-tab:hover { border-color: rgb(var(--ink) / .35); }
+        .exp-tab[aria-selected="true"] { border-color: rgb(var(--accent) / .6); background: rgb(var(--soft)); box-shadow: var(--shadow); }
+        .exp-tab[aria-selected="true"]::before { background: rgb(var(--accent)); }
+        .exp-link {
+            display: inline-flex; align-items: center; gap: .35rem; padding: .4rem .75rem; border-radius: .625rem;
+            background: rgb(var(--bg)); border: 1px solid rgb(var(--line)); font-size: .875rem; font-weight: 500; transition: all .2s;
+        }
+        .exp-link:hover { border-color: rgb(var(--accent)); color: rgb(var(--accent)); transform: translateY(-1px); }
+        #exp-tabs { scrollbar-width: none; }
+        #exp-tabs::-webkit-scrollbar { display: none; }
+        .exp-fade { animation: expfade .35s ease; }
+        @keyframes expfade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+        /* Contact card */
+        .cta { position: relative; overflow: hidden; background: #0f1115; color: #fff; }
+        .dark .cta { background: #151821; border: 1px solid rgb(var(--line)); }
+        .cta::before {
+            content: ''; position: absolute; inset: 0; pointer-events: none;
+            background-image: radial-gradient(rgb(255 255 255 / .14) 1px, transparent 1px); background-size: 22px 22px;
+            -webkit-mask-image: radial-gradient(ellipse 60% 90% at 100% 0%, #000, transparent 70%);
+            mask-image: radial-gradient(ellipse 60% 90% at 100% 0%, #000, transparent 70%);
+        }
+
+        /* Project detail tabs */
+        .mtab {
+            position: relative; display: inline-flex; align-items: center; gap: .5rem; padding-bottom: .8rem;
+            font-size: .875rem; font-weight: 500; color: rgb(var(--muted)); transition: color .15s;
+        }
+        .mtab:hover { color: rgb(var(--ink)); }
+        .mtab[aria-selected="true"] { color: rgb(var(--ink)); }
+        .mtab[aria-selected="true"]::after {
+            content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px; background: rgb(var(--accent));
+        }
+        #project-modal .card { background: rgb(var(--surface)); box-shadow: var(--shadow-lg); }
+
+        /* Type scale (one place, used everywhere)
+           display 40/60/72, h2 28/36, h3 20/24, title 18, body 16, small 14, caption 12 */
+        .t-display { font-size: 2.5rem; line-height: 1.05; font-weight: 600; letter-spacing: -0.035em; }
+        .h-section { font-size: 1.75rem; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; }
+        .t-h3 { font-size: 1.25rem; line-height: 1.25; font-weight: 600; letter-spacing: -0.015em; }
+        .t-title, .card-title { font-size: 1.125rem; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em; }
+        .t-body, .lead { font-size: 1rem; line-height: 1.65; }
+        .lead { color: rgb(var(--muted)); }
+        .card-text { font-size: .875rem; line-height: 1.6; color: rgb(var(--muted)); }
+        .meta { font-size: .75rem; line-height: 1.4; font-weight: 500; color: rgb(var(--accent)); }
+        .stat-value { font-size: 1.75rem; line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; }
+        .stat-label { margin-top: .375rem; font-size: .875rem; line-height: 1.4; color: rgb(var(--muted)); }
+        .eyebrow-light { color: rgb(255 255 255 / .75); }
+        .eyebrow-light::before { background: rgb(255 255 255 / .5); }
+        .exp-links { display: flex; flex-wrap: wrap; gap: .5rem; }
+        @media (min-width: 640px) {
+            .t-display { font-size: 3.75rem; }
+            .h-section { font-size: 2.25rem; }
+            .t-h3 { font-size: 1.5rem; }
+            .lead { font-size: 1.0625rem; }
+            .stat-value { font-size: 2rem; }
+        }
+        @media (min-width: 1024px) {
+            .t-display { font-size: 4.5rem; }
+        }
+
+        /* Mobile tweaks */
+        @media (max-width: 639px) {
+            .exp-tab { width: 13.5rem; }
+            .ftab { flex: 1; justify-content: center; padding: 0 .5rem; }
+            #project-modal { padding: .75rem; align-items: flex-end; }
+            #project-modal > .card { max-height: calc(100dvh - 1.5rem); border-radius: 1.25rem; }
+            #project-modal-body { padding: 1.25rem; }
+            #project-modal .card > .shrink-0 { padding: 1.25rem 1.25rem 0; }
+            .card-hover:hover { transform: none; }
+            .exp-links { display: grid; grid-template-columns: 1fr; gap: 0; border-top: 1px solid rgb(var(--line)); }
+            .exp-links .exp-link {
+                justify-content: space-between; width: 100%; padding: .8rem .1rem; border: 0;
+                border-bottom: 1px solid rgb(var(--line)); border-radius: 0; background: none; font-size: .875rem;
+            }
+            .marquee-track span { padding: .375rem .75rem; font-size: .75rem; margin-right: .5rem; }
+        }
+
+        /* Reveal on scroll */
+        .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+        .js .reveal.in { opacity: 1; transform: none; }
+        .js .reveal.in.card-hover { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, opacity .6s ease; }
+        @media (prefers-reduced-motion: reduce) {
+            .js .reveal { opacity: 1; transform: none; transition: none; }
+            .exp-fade, .float-a, .float-b, .ping, .marquee-track { animation: none; }
+            html { scroll-behavior: auto !important; }
+        }
+        /* Custom dynamic scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        /* Printable CV Style Override */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-cv-modal-content, #printable-cv-modal-content * {
+                visibility: visible;
+            }
+            #printable-cv-modal-content {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                max-width: 100% !important;
+                min-height: auto !important;
+                box-shadow: none !important;
+                border: none !important;
+                border-radius: 0 !important;
+                background: white !important;
+                color: black !important;
+                padding: 12mm !important;
+            }
+            #cv-modal-scroll-area {
+                overflow: visible !important;
+                max-height: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-bg text-ink">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="fixed top-0 inset-x-0 z-40 bg-bg/80 backdrop-blur-md border-b border-line no-print">
+        <div class="max-w-6xl mx-auto h-16 px-5 sm:px-8 flex items-center justify-between">
+            <a href="#beranda" class="flex items-center gap-2.5 font-semibold tracking-tight">
+                <span class="w-8 h-8 rounded-lg bg-ink text-bg flex items-center justify-center text-sm font-bold">RS</span>
+                Regia Shafna
+            </a>
+
+            <div class="hidden md:flex items-center gap-1 text-sm font-medium text-muted">
+                <a href="#tentang" class="px-3 py-2 rounded-lg hover:text-ink hover:bg-surface transition-colors">Tentang</a>
+                <a href="#portofolio" class="px-3 py-2 rounded-lg hover:text-ink hover:bg-surface transition-colors">Proyek</a>
+                <a href="#pengalaman" class="px-3 py-2 rounded-lg hover:text-ink hover:bg-surface transition-colors">Pengalaman</a>
+                <a href="#pendidikan" class="px-3 py-2 rounded-lg hover:text-ink hover:bg-surface transition-colors">Pendidikan</a>
+                <a href="#kontak" class="px-3 py-2 rounded-lg hover:text-ink hover:bg-surface transition-colors">Kontak</a>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button id="theme-toggle" aria-label="Ganti tema" class="hidden md:inline-flex w-10 h-10 items-center justify-center rounded-lg text-muted hover:text-ink hover:bg-surface transition-colors">
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                </button>
+                <button onclick="openCvModal()" class="btn btn-primary hidden md:inline-flex !h-10">
+                    <i data-lucide="file-text" class="w-4 h-4"></i> Lihat CV
+                </button>
+                <button id="theme-toggle-mobile" aria-label="Ganti tema" class="md:hidden inline-flex w-10 h-10 items-center justify-center rounded-lg text-muted">
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                </button>
+                <button id="mobile-menu-btn" aria-label="Menu" class="md:hidden inline-flex w-10 h-10 items-center justify-center rounded-lg bg-surface border border-line">
+                    <i data-lucide="menu" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden border-t border-line bg-bg px-5 py-3 space-y-1">
+            <a href="#tentang" class="block px-3 py-2.5 rounded-lg font-medium hover:bg-surface">Tentang</a>
+            <a href="#portofolio" class="block px-3 py-2.5 rounded-lg font-medium hover:bg-surface">Proyek</a>
+            <a href="#pengalaman" class="block px-3 py-2.5 rounded-lg font-medium hover:bg-surface">Pengalaman</a>
+            <a href="#pendidikan" class="block px-3 py-2.5 rounded-lg font-medium hover:bg-surface">Pendidikan</a>
+            <a href="#kontak" class="block px-3 py-2.5 rounded-lg font-medium hover:bg-surface">Kontak</a>
+            <button onclick="openCvModal()" class="btn btn-primary w-full mt-2"><i data-lucide="file-text" class="w-4 h-4"></i> Lihat CV</button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="beranda" class="relative pt-28 sm:pt-32 lg:pt-40 pb-10 px-5 sm:px-8 overflow-hidden">
+        <div class="hero-grid" aria-hidden="true"></div>
+
+        <div class="relative max-w-6xl mx-auto">
+            <div class="reveal max-w-4xl mx-auto text-center flex flex-col items-center gap-4 sm:gap-5">
+                <span class="inline-flex items-center gap-2.5 h-9 pl-3 pr-4 rounded-full bg-surface border border-line text-sm font-medium shadow-sm">
+                    <span class="relative flex w-2 h-2">
+                        <span class="ping absolute inline-flex w-full h-full rounded-full bg-emerald-500 opacity-70"></span>
+                        <span class="relative inline-flex w-2 h-2 rounded-full bg-emerald-500"></span>
+                    </span>
+                    Terbuka untuk peluang baru
+                </span>
+
+                <h1 class="t-display">
+                    Regia Shafna Rimba
+                </h1>
+
+                <p class="t-title font-medium text-accent">Web Developer &amp; UI/UX Designer</p>
+
+                <p class="lead max-w-xl">
+                    &plusmn;3 tahun membangun aplikasi web dengan Laravel, Yii, dan CodeIgniter.
+                </p>
+
+                <div class="w-full sm:w-auto grid grid-cols-2 sm:flex sm:flex-wrap justify-center gap-3 pt-2">
+                    <a href="#portofolio" class="btn btn-primary">Lihat proyek <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                    <a href="#kontak" class="btn btn-ghost">Hubungi saya</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="relative max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-4 mt-12 sm:mt-16">
+            <div class="reveal card p-5">
+                <p class="stat-value">&plusmn;3</p>
+                <p class="stat-label">Tahun pengalaman</p>
+            </div>
+            <div class="reveal card p-5">
+                <p class="stat-value">15</p>
+                <p class="stat-label">Proyek web &amp; UI/UX</p>
+            </div>
+            <div class="reveal card p-5">
+                <p class="stat-value">3</p>
+                <p class="stat-label">Perusahaan + freelance</p>
+            </div>
+            <div class="reveal card p-5">
+                <p class="stat-value">BNSP</p>
+                <p class="stat-label">Sertifikasi kompetensi IT</p>
+            </div>
+        </div>
+
+        <!-- Tech marquee -->
+        <div class="relative max-w-6xl mx-auto mt-8 sm:mt-10 marquee" aria-label="Teknologi yang saya gunakan">
+            <div class="marquee-track">
+                <span>Laravel</span><span>Yii2</span><span>CodeIgniter 4</span><span>PHP</span><span>PostgreSQL</span><span>MySQL</span><span>JavaScript</span><span>Tailwind CSS</span><span>Bootstrap</span><span>Alpine.js</span><span>Figma</span><span>Git</span>
+                <span aria-hidden="true">Laravel</span><span aria-hidden="true">Yii2</span><span aria-hidden="true">CodeIgniter 4</span><span aria-hidden="true">PHP</span><span aria-hidden="true">PostgreSQL</span><span aria-hidden="true">MySQL</span><span aria-hidden="true">JavaScript</span><span aria-hidden="true">Tailwind CSS</span><span aria-hidden="true">Bootstrap</span><span aria-hidden="true">Alpine.js</span><span aria-hidden="true">Figma</span><span aria-hidden="true">Git</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="tentang" class="py-16 sm:py-20 lg:py-28 px-5 sm:px-8">
+        <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-8 lg:gap-14">
+            <div class="reveal lg:col-span-5 space-y-4">
+                <p class="eyebrow">Tentang saya</p>
+                <h2 class="h-section">Paham proses bisnisnya, bukan hanya kodenya.</h2>
+                <p class="lead">
+                    Saya web developer yang berfokus pada PHP (Laravel, Yii, CodeIgniter). Saat ini di YBM BRILiaN, saya mengembangkan sistem internal yang menggantikan proses kerja manual, dari anggaran dan akuntansi, kepegawaian, hingga persuratan.
+                </p>
+                <p class="lead">
+                    Saya terbiasa terlibat sejak awal: menggali kebutuhan pengguna, merancang antarmuka, membangun, lalu memelihara sistemnya. Sambil bekerja, saya menempuh S1 Teknik Informatika di Universitas Pamulang.
+                </p>
+                <button onclick="openCvModal()" class="btn btn-ghost !mt-6"><i data-lucide="file-text" class="w-4 h-4"></i> Lihat CV lengkap</button>
+            </div>
+
+            <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+                <div class="reveal card card-hover p-5 sm:p-6 space-y-3">
+                    <span class="icon-box"><i data-lucide="code" class="w-5 h-5"></i></span>
+                    <h3 class="card-title">Pengembangan full-stack</h3>
+                    <p class="card-text">Backend PHP (Laravel, Yii, CodeIgniter) sekaligus antarmuka yang nyaman dipakai pengguna sehari-hari.</p>
+                </div>
+                <div class="reveal card card-hover p-5 sm:p-6 space-y-3">
+                    <span class="icon-box"><i data-lucide="pen-tool" class="w-5 h-5"></i></span>
+                    <h3 class="card-title">UI/UX &amp; analisis kebutuhan</h3>
+                    <p class="card-text">Menerjemahkan kebutuhan pengguna menjadi alur dan rancangan antarmuka di Figma sebelum dikembangkan.</p>
+                </div>
+                <div class="reveal card card-hover p-5 sm:p-6 space-y-3">
+                    <span class="icon-box"><i data-lucide="database" class="w-5 h-5"></i></span>
+                    <h3 class="card-title">Perancangan database</h3>
+                    <p class="card-text">Skema relasional MySQL dan PostgreSQL untuk data keuangan, kepegawaian, dan inventori.</p>
+                </div>
+                <div class="reveal card card-hover p-5 sm:p-6 space-y-3">
+                    <span class="icon-box"><i data-lucide="users" class="w-5 h-5"></i></span>
+                    <h3 class="card-title">Dokumentasi &amp; koordinasi</h3>
+                    <p class="card-text">Menyusun dokumentasi sistem dan mengoordinasikan pekerjaan tim agar pengembangan terarah.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTOFOLIO SECTION -->
+    <section id="portofolio" class="py-16 sm:py-20 lg:py-28 px-5 sm:px-8 bg-surface border-y border-line">
+        <div class="max-w-6xl mx-auto">
+            <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10">
+                <div class="max-w-xl space-y-4">
+                    <p class="eyebrow">Proyek</p>
+                    <h2 class="h-section">Sistem yang sudah dipakai pengguna.</h2>
+                    <p class="lead">Saya kerjakan dari perancangan sampai rilis. Klik kartu untuk melihat tampilan, detail, dan hasilnya.</p>
+                </div>
+                <div class="seg w-full sm:w-auto">
+                    <button onclick="filterPortfolio('all')" data-filter="all" aria-pressed="true" class="ftab">Semua <span>15</span></button>
+                    <button onclick="filterPortfolio('web')" data-filter="web" aria-pressed="false" class="ftab">Web App <span>12</span></button>
+                    <button onclick="filterPortfolio('uiux')" data-filter="uiux" aria-pressed="false" class="ftab">UI/UX <span>3</span></button>
+                </div>
+            </div>
+
+            <div id="portfolio-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+
+            <div class="mt-8 sm:mt-10 flex justify-center">
+                <button id="more-projects" onclick="toggleMoreProjects()" class="btn btn-ghost">Tampilkan semua 15 proyek</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+    <section id="pengalaman" class="py-16 sm:py-20 lg:py-28 px-5 sm:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="reveal max-w-xl space-y-4 mb-8 sm:mb-10">
+                <p class="eyebrow">Pengalaman</p>
+                <h2 class="h-section">Tempat saya berkontribusi.</h2>
+                <p class="lead">Pilih perusahaan untuk melihat peran, kontribusi, dan proyek saya di sana.</p>
+            </div>
+
+            <div class="reveal grid lg:grid-cols-12 gap-4 sm:gap-5 items-start">
+                <div id="exp-tabs" role="tablist" aria-label="Perusahaan" class="lg:col-span-4 flex lg:flex-col gap-3 overflow-x-auto -mx-5 px-5 pb-2 lg:mx-0 lg:px-0 lg:pb-0"></div>
+                <div id="exp-panel" class="lg:col-span-8 card p-5 sm:p-9"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section id="pendidikan" class="py-16 sm:py-20 lg:py-28 px-5 sm:px-8 bg-surface border-y border-line">
+        <div class="max-w-6xl mx-auto">
+            <div class="reveal max-w-xl space-y-4 mb-8 sm:mb-10">
+                <p class="eyebrow">Pendidikan</p>
+                <h2 class="h-section">Pendidikan &amp; sertifikasi.</h2>
+                <p class="lead">Riwayat pendidikan formal dan sertifikasi kompetensi yang saya miliki.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-4 sm:gap-5">
+                <div class="reveal card card-hover p-5 sm:p-6 space-y-3">
+                    <span class="icon-box"><i data-lucide="graduation-cap" class="w-5 h-5"></i></span>
+                    <p class="meta">Sep 2024 &ndash; Sekarang</p>
+                    <h3 class="card-title">S1 Teknik Informatika</h3>
+                    <p class="card-text">Universitas Pamulang (Kelas Karyawan). Memperdalam rekayasa perangkat lunak, arsitektur sistem, dan algoritma sambil bekerja.</p>
+                </div>
+                <div class="reveal card card-hover p-5 sm:p-6 space-y-3">
+                    <span class="icon-box"><i data-lucide="book-open" class="w-5 h-5"></i></span>
+                    <p class="meta">2020 &ndash; 2023</p>
+                    <h3 class="card-title">SMK Rekayasa Perangkat Lunak</h3>
+                    <p class="card-text">SMK Wikrama Bogor. Fondasi pemrograman, web dinamis (PHP, HTML, CSS), dan perancangan database relasional.</p>
+                </div>
+                <div class="reveal card card-hover p-5 sm:p-6 space-y-3">
+                    <span class="icon-box"><i data-lucide="badge-check" class="w-5 h-5"></i></span>
+                    <p class="meta">Sertifikasi</p>
+                    <h3 class="card-title">Sertifikasi Kompetensi IT</h3>
+                    <p class="card-text">Badan Nasional Sertifikasi Profesi (BNSP).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="kontak" class="px-5 sm:px-8 pt-16 sm:pt-20 lg:pt-28 pb-6 sm:pb-8">
+        <div class="reveal cta max-w-6xl mx-auto rounded-3xl px-5 py-10 sm:px-14 sm:py-20">
+            <div class="relative grid lg:grid-cols-12 gap-8 lg:gap-10 items-end">
+                <div class="lg:col-span-7 space-y-4">
+                    <p class="eyebrow eyebrow-light">Kontak</p>
+                    <h2 class="h-section">Ada posisi atau proyek yang cocok? Mari bicara.</h2>
+                    <p class="lead !text-white/70 max-w-lg">Saya terbuka untuk diskusi peluang kerja maupun proyek sistem kustom. Respons tercepat lewat WhatsApp.</p>
+                    <div class="grid grid-cols-1 sm:flex sm:flex-wrap gap-3 pt-2">
+                        <a href="https://wa.me/6281399797910" target="_blank" rel="noopener noreferrer" class="btn bg-white text-[#0f1115] hover:bg-white/90">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i> Chat WhatsApp
+                        </a>
+                        <a href="mailto:rgshfrmb@gmail.com" class="btn border border-white/25 text-white hover:border-white/60">
+                            <i data-lucide="mail" class="w-4 h-4"></i> Kirim email
+                        </a>
+                    </div>
+                </div>
+                <dl class="lg:col-span-5 rounded-2xl bg-white/[0.06] border border-white/10 divide-y divide-white/10 text-sm">
+                    <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-4 px-5 py-4"><dt class="text-white/60">Email</dt><dd class="font-medium"><a href="mailto:rgshfrmb@gmail.com" class="hover:underline underline-offset-4">rgshfrmb@gmail.com</a></dd></div>
+                    <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-4 px-5 py-4"><dt class="text-white/60">WhatsApp</dt><dd class="font-medium"><a href="https://wa.me/6281399797910" target="_blank" rel="noopener noreferrer" class="hover:underline underline-offset-4">0813 9979 7910</a></dd></div>
+                    <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-4 px-5 py-4"><dt class="text-white/60">Lokasi</dt><dd class="font-medium">Jakarta, Indonesia</dd></div>
+                </dl>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="px-5 sm:px-8 py-8 text-sm text-muted no-print">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p>&copy; 2026 Regia Shafna Rimba</p>
+            <div class="flex gap-5">
+                <a href="#tentang" class="hover:text-ink">Tentang</a>
+                <a href="#portofolio" class="hover:text-ink">Proyek</a>
+                <a href="#pengalaman" class="hover:text-ink">Pengalaman</a>
+                <a href="#pendidikan" class="hover:text-ink">Pendidikan</a>
+                <a href="#beranda" class="hover:text-ink">Ke atas &uarr;</a>
+            </div>
+        </div>
+    </footer>
+
+<!-- PROJECT DETAIL MODAL (DYNAMICS MODAL INFOS WITH DESKTOP GRAPHICAL WEBPAGE REPRESENTS) -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center overflow-hidden" onclick="if (event.target === this) closeProjectModal()">
+        <div class="card w-full max-w-3xl max-h-[calc(100vh-2rem)] flex flex-col overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+            <div class="shrink-0 px-6 sm:px-8 pt-6">
+                <div class="flex items-start justify-between gap-4">
+                    <div id="project-modal-head" class="min-w-0"></div>
+                    <button onclick="closeProjectModal()" class="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-lg border border-line text-muted hover:text-ink hover:border-ink/40 transition-colors" aria-label="Tutup">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div class="flex gap-6 mt-5 border-b border-line" role="tablist" aria-label="Detail proyek">
+                    <button role="tab" data-mtab="info" aria-selected="true" onclick="switchProjectTab('info')" class="mtab"><i data-lucide="file-text" class="w-4 h-4"></i> Penjelasan</button>
+                    <button role="tab" data-mtab="docs" aria-selected="false" onclick="switchProjectTab('docs')" class="mtab"><i data-lucide="image" class="w-4 h-4"></i> Dokumentasi</button>
+                </div>
+            </div>
+
+            <div id="project-modal-body" class="flex-1 min-h-0 overflow-y-auto overscroll-contain p-6 sm:p-8"></div>
+        </div>
+    </div>
+
+    <!-- PRINTABLE CV MODAL (FULL HD DETAILED RESUME SHEET) -->
+    <div id="cv-modal" class="fixed inset-0 z-50 hidden bg-neutral-950/80  overflow-y-auto overscroll-contain">
+        <div class="mx-auto w-full max-w-4xl px-2 py-2 sm:px-6 sm:py-8">
+            <div class="rounded-xl bg-neutral-100 dark:bg-neutral-900">
+            <!-- Header bar -->
+            <div class="sticky top-0 z-20 px-4 sm:px-6 py-3 sm:py-4 bg-white dark:bg-neutral-950 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between no-print">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="file-text" class="w-5 h-5 text-primary-500"></i>
+                    <span class="font-heading font-semibold text-neutral-900 dark:text-white">CV</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="printCv()" class="px-4 py-2 rounded-lg bg-neutral-900 hover:bg-neutral-700 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 text-white text-xs font-semibold flex items-center gap-1.5">
+                        <i data-lucide="printer" class="w-4 h-4"></i> <span class="hidden sm:inline">Cetak / Simpan PDF</span><span class="sm:hidden">Cetak</span>
+                    </button>
+                    <button onclick="closeCvModal()" class="p-2 rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">
+                        <i data-lucide="x" class="w-5 h-5 text-neutral-400"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- CV Document Container (Simulated A4 Paper) -->
+            <div id="cv-modal-scroll-area" class="p-2 sm:p-8 bg-neutral-200 dark:bg-neutral-950">
+                <div id="printable-cv-modal-content" class="mx-auto w-full max-w-[210mm] bg-white text-neutral-950 p-5 sm:p-12 border border-neutral-300 rounded-lg font-sans">
+                    
+                    <!-- CV Header Grid -->
+                    <div class="flex flex-col sm:flex-row justify-between items-start gap-4 border-b-2 border-neutral-950 pb-6">
+                        <div>
+                            <h1 class="font-heading text-3xl font-semibold tracking-tight text-neutral-950">REGIA SHAFNA RIMBA</h1>
+                            <p class="text-sm font-semibold text-primary-600 uppercase tracking-wider mt-1">Web Developer & UI/UX Specialist</p>
+                        </div>
+                        <div class="text-left sm:text-right space-y-1 text-xs text-neutral-700 font-medium">
+                            <p class="flex items-center sm:justify-end gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Jakarta, Indonesia</p>
+                            <p class="flex items-center sm:justify-end gap-1.5"><i data-lucide="phone" class="w-3.5 h-3.5"></i> 081399797910</p>
+                            <p class="flex items-center sm:justify-end gap-1.5"><i data-lucide="mail" class="w-3.5 h-3.5"></i> rgshfrmb@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <!-- CV Content Sections -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 mt-6">
+                        <!-- Left Column (Profile & Skills) -->
+                        <div class="md:col-span-4 space-y-6">
+                            <!-- Profil -->
+                            <div class="space-y-2">
+                                <h2 class="font-heading text-sm font-semibold text-neutral-900 uppercase tracking-widest border-b border-neutral-300 pb-1 flex items-center gap-1.5"><i data-lucide="user" class="w-4 h-4"></i> Profil</h2>
+                                <p class="text-xs text-neutral-700 leading-relaxed sm:text-justify">
+                                    Web Developer dengan pengalaman ±3 tahun dalam pengembangan sistem berbasis PHP (Yii, Laravel). Berpengalaman membangun dan memelihara aplikasi enterprise di bidang manajemen keuangan dan inventori di YBM BRILiaN sejak Januari 2024. Memiliki komitmen akademik untuk menunjang praktik pengembangan perangkat lunak yang efisien, terstruktur, dan berkelanjutan.
+                                </p>
+                            </div>
+
+                            <!-- Skills -->
+                            <div class="space-y-2">
+                                <h2 class="font-heading text-sm font-semibold text-neutral-900 uppercase tracking-widest border-b border-neutral-300 pb-1 flex items-center gap-1.5"><i data-lucide="code" class="w-4 h-4"></i> Keahlian Teknis</h2>
+                                <ul class="space-y-1.5 text-xs text-neutral-700 font-medium">
+                                    <li>&bull; <strong class="text-neutral-950">PHP Frameworks:</strong> Laravel, Yii, CodeIgniter (CI)</li>
+                                    <li>&bull; <strong class="text-neutral-950">Programming Logics:</strong> Python, C++</li>
+                                    <li>&bull; <strong class="text-neutral-950">UI/UX:</strong> Figma, CSS Styling</li>
+                                    <li>&bull; <strong class="text-neutral-950">Databases:</strong> MySQL, PostgreSQL</li>
+                                    <li>&bull; <strong class="text-neutral-950">Tools:</strong> MS Office, Git</li>
+                                </ul>
+                            </div>
+
+                            <!-- Interpersonal Skills -->
+                            <div class="space-y-2">
+                                <h2 class="font-heading text-sm font-semibold text-neutral-900 uppercase tracking-widest border-b border-neutral-300 pb-1 flex items-center gap-1.5"><i data-lucide="users" class="w-4 h-4"></i> Interpersonal</h2>
+                                <ul class="space-y-1 text-xs text-neutral-700">
+                                    <li>&bull; Kemappan Analisis Masalah</li>
+                                    <li>&bull; Kolaborasi Tim Lintas Fungsi</li>
+                                    <li>&bull; Komunikasi Ide Teknis</li>
+                                    <li>&bull; Fleksibilitas & Adaptabilitas</li>
+                                </ul>
+                            </div>
+
+                        </div>
+
+                        <!-- Right Column (Work History & Education) -->
+                        <div class="md:col-span-8 space-y-6">
+                            <!-- Pengalaman Kerja -->
+                            <div class="space-y-4">
+                                <h2 class="font-heading text-sm font-semibold text-neutral-900 uppercase tracking-widest border-b border-neutral-300 pb-1 flex items-center gap-1.5"><i data-lucide="briefcase" class="w-4 h-4"></i> Pengalaman Kerja</h2>
+                                
+                                <!-- Job 1 -->
+                                <div class="space-y-1">
+                                    <div class="flex justify-between items-start">
+                                        <h3 class="font-semibold text-xs text-neutral-950">Website Developer - YBM BRILiaN</h3>
+                                        <span class="text-[10px] font-semibold text-neutral-600">Jan 2024 - Sekarang</span>
+                                    </div>
+                                    <ul class="list-disc pl-4 space-y-1 text-[11px] text-neutral-700 leading-relaxed sm:text-justify">
+                                        <li>Mengembangkan Sistem Manajemen Keuangan Terpadu (Yii) meliputi RKAT, pencairan berjenjang, petty cash, dan pelaporan real-time.</li>
+                                        <li>Membangun Sistem Akunting & Pembukuan Kas (CodeIgniter) dengan jurnal otomatis hingga laporan laba rugi & neraca keuangan.</li>
+                                        <li>Mengembangkan Sistem HRIS & Payroll Terintegrasi (Yii2) mencakup absensi, cuti, KPI, dan kalkulasi slip gaji.</li>
+                                        <li>Membangun Sistem E-Office Nota Dinas (Yii2) untuk digitalisasi persuratan internal dan disposisi berjenjang.</li>
+                                        <li>Mendesain Sistem Reservasi Ruang Rapat (Laravel) dan Sistem Inventaris Barang End-to-End (Laravel) dengan kartu stok otomatis.</li>
+                                        <li>Melakukan maintenance, bug fixing rutin, serta penyusunan panduan sistem lengkap.</li>
+                                    </ul>
+                                </div>
+
+                                <!-- Job 2 -->
+                                <div class="space-y-1">
+                                    <div class="flex justify-between items-start">
+                                        <h3 class="font-semibold text-xs text-neutral-950">Freelance Web Developer & UI/UX Designer</h3>
+                                        <span class="text-[10px] font-semibold text-neutral-600">2023 - Sekarang</span>
+                                    </div>
+                                    <ul class="list-disc pl-4 space-y-1 text-[11px] text-neutral-700 leading-relaxed sm:text-justify">
+                                        <li>Mengembangkan Sistem Kasir & Manajemen Laundry (Laravel) dengan POS dan notifikasi struk via WhatsApp API.</li>
+                                        <li>Membangun Sistem Manajemen CRM & Sales Pipeline (Laravel) dengan visualisasi sales funnel interaktif.</li>
+                                        <li>Mendevelop Sistem Manajemen Reservasi Kontrakan (Laravel) untuk booking kamar dan laporan okupansi.</li>
+                                        <li>Merancang Rebranding Company Profile Komunitas meliputi identitas visual dan panduan desain Figma.</li>
+                                    </ul>
+                                </div>
+
+                                <!-- Job 3 -->
+                                <div class="space-y-1">
+                                    <div class="flex justify-between items-start">
+                                        <h3 class="font-semibold text-xs text-neutral-950">Website Developer - PT Janish Lintas Data</h3>
+                                        <span class="text-[10px] font-semibold text-neutral-600">Jul 2023 - Des 2023</span>
+                                    </div>
+                                    <ul class="list-disc pl-4 space-y-1 text-[11px] text-neutral-700 leading-relaxed sm:text-justify">
+                                        <li>Membangun CMS Website Sekolah berbasis Laravel untuk kustomisasi konten, berita, galeri, dan profil instansi.</li>
+                                        <li>Optimasi & bug fixing pada platform Tes Online & Aplikasi USBK untuk akses ribuan siswa serentak.</li>
+                                        <li>Berperan sebagai Business Analyst & UI/UX Designer Figma untuk E-Commerce Sbiz Portal.</li>
+                                        <li>Mendesain ulang UI/UX Aplikasi Bahan Ajar Digital untuk meningkatkan usability portal pembelajaran.</li>
+                                        <li>Mengembangkan LPK Kemnaker — aplikasi web atas permintaan Kemnaker untuk jual beli kursus pelatihan dan penyaluran informasi lowongan kerja, menghubungkan pencari kerja dengan lembaga pelatihan.</li>
+                                    </ul>
+                                </div>
+
+                                <!-- Job 4 -->
+                                <div class="space-y-1">
+                                    <div class="flex justify-between items-start">
+                                        <h3 class="font-semibold text-xs text-neutral-950">Backend Developer (Magang) - PT Fan Integrasi Teknologi</h3>
+                                        <span class="text-[10px] font-semibold text-neutral-600">Jul 2022 - Des 2022</span>
+                                    </div>
+                                    <ul class="list-disc pl-4 space-y-1 text-[11px] text-neutral-700 leading-relaxed sm:text-justify">
+                                        <li>Mengembangkan aplikasi inventaris barang serta dokumen pelacakan kantor berbasis Laravel.</li>
+                                        <li>Berkesempatan memimpin koordinasi tim internal dalam penyelesaian proyek.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Pendidikan -->
+                            <div class="space-y-4">
+                                <h2 class="font-heading text-sm font-semibold text-neutral-900 uppercase tracking-widest border-b border-neutral-300 pb-1 flex items-center gap-1.5"><i data-lucide="graduation-cap" class="w-4 h-4"></i> Pendidikan</h2>
+                                
+                                <!-- Edu 1 -->
+                                <div class="space-y-0.5">
+                                    <div class="flex justify-between items-start">
+                                        <h3 class="font-semibold text-xs text-neutral-950">Sarjana (S1) - Universitas Pamulang</h3>
+                                        <span class="text-[10px] font-semibold text-neutral-600">Sep 2024 - Sekarang</span>
+                                    </div>
+                                    <p class="text-[11px] text-neutral-700">Program Studi Teknik Informatika (Kelas Karyawan)</p>
+                                </div>
+
+                                <!-- Edu 2 -->
+                                <div class="space-y-0.5">
+                                    <div class="flex justify-between items-start">
+                                        <h3 class="font-semibold text-xs text-neutral-950">SMK Wikrama Bogor</h3>
+                                        <span class="text-[10px] font-semibold text-neutral-600">2020 - 2023</span>
+                                    </div>
+                                    <p class="text-[11px] text-neutral-700">Jurusan Rekayasa Perangkat Lunak (RPL)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT SYSTEM -->
+    <script>
+        // Init Lucide Icons
+        window.onload = function() {
+            lucide.createIcons();
+        };
+
+        // Dark / Light Theme Logic
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeToggleMobileBtn = document.getElementById('theme-toggle-mobile');
+        
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+        
+        // Listeners for Dark Mode buttons
+        themeToggleBtn.addEventListener('click', toggleTheme);
+        themeToggleMobileBtn.addEventListener('click', toggleTheme);
+
+        // Saved Theme Checker
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+
+        // Mobile Menu Toggler
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Project Detail Modals Configurations Database (Includes 5 new projects & dynamic layout render configs)
+        const projectDetails = {
+            keuangan: {
+                title: "Sistem Manajemen Keuangan Terpadu",
+                client: "YBM BRILiaN",
+                desc: "Aplikasi keuangan internal yang menyatukan penyusunan RKAT (Rencana Kerja & Anggaran Tahunan), pengajuan dan persetujuan pencairan berjenjang, pengelolaan petty cash, serta pelaporan keuangan dalam satu sistem.",
+                stack: ["Yii Framework", "PostgreSQL", "HTML/CSS", "JavaScript"],
+                results: [
+                    "Pengesahan anggaran yang sebelumnya memakan waktu mingguan kini selesai dalam hitungan hari.",
+                    "Pergerakan petty cash dapat dipantau secara real-time.",
+                    "Persetujuan berjenjang berlangsung digital dan tercatat di sistem."
+                ]
+            },
+            reservasi: {
+                title: "Sistem Reservasi Ruang Rapat",
+                hasPreview: false,
+                client: "YBM BRILiaN",
+                desc: "Sistem reservasi berbasis Laravel yang menggantikan pemesanan ruang rapat secara manual, yang sebelumnya kerap menimbulkan jadwal bentrok.",
+                stack: ["Laravel 10", "Bootstrap 5", "MySQL", "Kalender Interaktif"],
+                results: [
+                    "Jadwal ganda (double-booking) tidak lagi terjadi.",
+                    "Ketersediaan ruangan dapat dilihat langsung tanpa bertanya ke admin.",
+                    "Penggunaan fasilitas kantor menjadi lebih tertib dan terencana."
+                ]
+            },
+            inventaris: {
+                title: "Sistem Inventaris Barang End-to-End",
+                client: "YBM BRILiaN",
+                desc: "Platform persediaan barang yang mencatat setiap transaksi masuk dan keluar, membuat kartu stok secara otomatis, dan menghasilkan laporan logistik bulanan.",
+                stack: ["Laravel", "MySQL", "AdminLTE", "Ekspor Excel"],
+                results: [
+                    "Akurasi data persediaan meningkat hingga mendekati 100%.",
+                    "Setiap mutasi barang tercatat dan dapat ditelusuri kembali.",
+                    "Laporan logistik siap cetak dapat diekspor dalam satu klik."
+                ]
+            },
+            akunting: {
+                title: "Sistem Akunting & Pembukuan Kas",
+                client: "YBM BRILiaN",
+                desc: "Aplikasi akuntansi lengkap: jurnal harian yang diinput langsung diposting ke buku besar dan neraca lajur, lalu sistem menyusun laporan laba rugi dan neraca keuangan sesuai prinsip akuntansi standar.",
+                stack: ["CodeIgniter 4", "PHP 8.1", "MySQL", "Ekspor PDF"],
+                results: [
+                    "Pembukuan berjalan otomatis tanpa perhitungan manual yang rawan keliru.",
+                    "Neraca dan laporan laba rugi bulanan dapat langsung diekspor ke PDF.",
+                    "Hak akses dibedakan untuk akuntan, auditor, dan manajer."
+                ]
+            },
+            "nota-dinas": {
+                title: "Sistem E-Office Nota Dinas",
+                client: "YBM BRILiaN",
+                desc: "Aplikasi e-office berbasis Yii2 untuk persuratan internal tanpa kertas. Staf menyusun draf nota dinas secara digital, pimpinan menandatangani secara elektronik, lalu disposisi diteruskan ke divisi terkait.",
+                stack: ["Yii2 Framework", "PostgreSQL", "CKEditor", "Tanda Tangan Digital"],
+                results: [
+                    "Disposisi pimpinan yang rata-rata memakan 3 hari kini selesai dalam hitungan menit.",
+                    "Arsip surat lama dapat ditemukan dengan cepat lewat fitur pencarian.",
+                    "Pimpinan menerima notifikasi email setiap ada tugas baru."
+                ]
+            },
+            hris: {
+                title: "Sistem HRIS & Payroll Terintegrasi",
+                client: "YBM BRILiaN",
+                desc: "Sistem pengelolaan SDM berbasis web yang menggabungkan data jam kerja, absensi dengan geolokasi GPS, jatah cuti, dan target KPI tahunan, serta menghitung gaji secara otomatis termasuk potongan PPh 21 dan BPJS.",
+                stack: ["Yii2 Advanced", "PostgreSQL", "Geolokasi GPS", "Chart.js"],
+                results: [
+                    "Menghemat biaya administrasi pengolahan payroll bulanan hingga 80%.",
+                    "Kehadiran karyawan tercatat akurat berdasarkan titik koordinat.",
+                    "Slip gaji digital terkirim otomatis ke profil masing-masing karyawan."
+                ]
+            },
+            crm: {
+                title: "Sistem Manajemen CRM & Sales Pipeline",
+                client: "Freelance",
+                desc: "Sistem CRM berbasis Laravel yang membantu tim sales memantau pipeline penjualan, mencatat riwayat komunikasi dengan prospek, mengotomatiskan tindak lanjut penawaran, dan melihat pertumbuhan omzet lewat grafik interaktif.",
+                stack: ["Laravel 10", "Alpine.js", "MySQL", "Tailwind CSS", "Chart.js"],
+                results: [
+                    "Rasio keberhasilan kesepakatan (conversion rate) prospek naik 25%.",
+                    "Dashboard sales funnel interaktif untuk memantau tiap tahap penjualan.",
+                    "Follow-up prospek berjalan otomatis dengan template pesan."
+                ]
+            },
+            laundry: {
+                title: "Sistem Kasir & Manajemen Laundry",
+                client: "Freelance",
+                desc: "Aplikasi POS untuk laundry kiloan dan satuan yang nyaman dipakai di ponsel maupun desktop. Mencakup kasir cepat, tarif otomatis sesuai paket, pelacakan status cucian dari antrean sampai siap diambil, laporan arus kas bulanan, dan pengiriman tanda terima ke pelanggan lewat WhatsApp API.",
+                stack: ["Laravel 9", "Tailwind CSS", "MySQL", "WhatsApp Gateway API", "Cetak Thermal"],
+                results: [
+                    "Nota terkirim lewat WhatsApp sehingga penggunaan kertas berkurang.",
+                    "Pelacakan dengan barcode menekan risiko cucian tertukar atau hilang.",
+                    "Laporan kas otomatis memudahkan pemilik menghitung profit bulanan."
+                ]
+            },
+            sbiz: {
+                title: "E-Commerce Sbiz Portal",
+                client: "Janish Lintas Data",
+                desc: "Berperan ganda sebagai Business Analyst dan UI/UX Designer: menyusun skema bisnis digital, memetakan user journey, dan menghasilkan desain antarmuka final yang siap dikembangkan.",
+                stack: ["Figma", "Design System", "Wireframing", "User Journey Mapping", "Prototyping"],
+                results: [
+                    "User flow yang ringkas dan berfokus pada konversi.",
+                    "Library desain siap pakai yang memudahkan pekerjaan developer.",
+                    "Diselesaikan tepat waktu sesuai tenggat."
+                ]
+            },
+            "bahan-ajar": {
+                title: "Aplikasi Bahan Ajar Digital",
+                client: "Janish Lintas Data",
+                desc: "Desain ulang menyeluruh antarmuka portal materi pembelajaran digital untuk siswa, dengan fokus pada tampilan yang lebih menarik dan pengalaman belajar yang menyenangkan.",
+                stack: ["Figma", "Skala Tipografi", "Sistem Warna"],
+                results: [
+                    "Tampilan modern yang membuat siswa lebih nyaman belajar.",
+                    "Navigasi dan pencarian materi pelajaran menjadi lebih sederhana."
+                ]
+            },
+            "tes-online": {
+                title: "Tes Online & Aplikasi USBK",
+                client: "Janish Lintas Data",
+                desc: "Mengoptimalkan basis data, memperbaiki bug pada fitur ujian, dan meningkatkan ketahanan server saat diakses ribuan siswa secara bersamaan.",
+                stack: ["Laravel", "Optimasi Database", "Error Logging"],
+                results: [
+                    "Risiko server hang saat ujian berlangsung berkurang.",
+                    "Pengisian jawaban siswa berjalan stabil selama tes."
+                ]
+            },
+            kontrakan: {
+                title: "Sistem Manajemen Reservasi Kontrakan",
+                hasPreview: false,
+                client: "Freelance",
+                desc: "Aplikasi web yang membantu pemilik properti mengelola kamar, penyewa, dan pembayaran sewa. Mencakup ketersediaan unit, booking kamar, riwayat penyewa, pengingat jatuh tempo, serta laporan okupansi dan pendapatan bulanan.",
+                stack: ["Laravel 10", "MySQL", "Tailwind CSS", "Chart.js", "Ekspor PDF"],
+                results: [
+                    "Booking ganda pada kamar kontrakan berkurang.",
+                    "Status pembayaran sewa dan tunggakan terpantau secara real-time.",
+                    "Laporan okupansi dan pendapatan siap cetak dalam satu klik."
+                ]
+            },
+            "profile-komunitas": {
+                title: "Rebranding Company Profile Komunitas",
+                client: "Freelance",
+                desc: "Rebranding menyeluruh company profile komunitas: identitas visual, palet warna, tipografi, layout halaman profil, dan rancangan antarmuka digital yang mencerminkan nilai serta visi komunitas.",
+                stack: ["Figma", "Brand Identity", "Wireframing", "Design System", "Prototyping"],
+                results: [
+                    "Identitas visual komunitas menjadi lebih konsisten dan profesional.",
+                    "Company profile digital lebih mudah dipahami calon mitra dan anggota baru.",
+                    "Panduan desain siap pakai untuk website dan materi promosi."
+                ]
+            },
+            "lpk-kemnaker": {
+                title: "LPK Kemnaker",
+                client: "Janish Lintas Data",
+                desc: "Aplikasi web yang dibangun atas permintaan Kemnaker untuk jual beli kursus pelatihan dan penyaluran informasi lowongan kerja, sehingga pencari kerja dan lembaga pelatihan lebih mudah terhubung.",
+                stack: ["Laravel", "MySQL", "Tailwind CSS", "Marketplace", "Job Portal"],
+                results: [
+                    "Marketplace kursus pelatihan tersedia dalam satu platform terpusat.",
+                    "Pencari kerja lebih mudah menemukan informasi lowongan.",
+                    "Lembaga pelatihan dan peserta terhubung lebih cepat."
+                ]
+            },
+            "cms-sekolah": {
+                title: "CMS Website Sekolah",
+                client: "Janish Lintas Data",
+                desc: "Template CMS berbasis Laravel untuk website sekolah. Admin dapat mengelola halaman, berita dan pengumuman, galeri foto, profil instansi, dan informasi akademik tanpa menyentuh kode.",
+                stack: ["Laravel", "MySQL", "Blade", "Admin Panel"],
+                results: [
+                    "Website sekolah dapat disesuaikan dengan cepat tanpa bantuan developer.",
+                    "Berita, galeri, dan halaman profil dikelola dari satu tempat.",
+                    "Template dapat dipakai ulang untuk berbagai sekolah."
+                ]
+            }
+        };
+
+// Render project-specific desktop UI mockup representation dynamically
+        function renderMockupHtml(key) {
+            switch(key) {
+                case 'keuangan':
+                    return `
+                        <img src="img/fia.png" alt="Screenshot Sistem Manajemen Keuangan Terpadu" class="w-full h-auto rounded-lg object-contain">
+                    `;
+                case 'inventaris':
+                    return `
+                        <img src="img/inventory.png" alt="Screenshot Sistem Inventaris Barang End-to-End" class="w-full h-auto rounded-lg object-contain">
+                    `;
+                case 'akunting':
+                    return `
+                        <img src="img/simzaki.png" alt="Screenshot Sistem Akunting & Pembukuan Kas" class="w-full h-auto rounded-lg object-contain">
+                    `;
+                case 'nota-dinas':
+                    return `
+                        <img src="img/notadinas-detail.png" alt="Halaman detail pengajuan nota dinas di Sistem E-Office" class="w-full h-auto rounded-lg object-contain">
+                    `;
+                case 'hris':
+                    return `
+                        <img src="img/hris.png" alt="Screenshot Sistem HRIS & Payroll Terintegrasi" class="w-full h-auto rounded-lg object-contain">
+                    `;
+                case 'crm':
+                    return `
+                        <div class="w-full bg-neutral-900 text-white rounded-lg p-4 text-xs">
+                            <div class="flex justify-between border-b border-neutral-800 pb-2 mb-3">
+                                <span class="font-semibold text-emerald-400 flex items-center gap-1"><i data-lucide="bar-chart-2" class="w-4 h-4"></i> CRM Sales Funnel</span>
+                                <span class="text-[10px] text-neutral-400">Target Kuartal II</span>
+                            </div>
+                            <div class="space-y-2">
+                                <div>
+                                    <div class="flex justify-between text-[10px] mb-1 text-neutral-400">
+                                        <span>Prospek Baru (Leads)</span>
+                                        <span>150 Kontak</span>
+                                    </div>
+                                    <div class="w-full h-1.5 bg-neutral-800 rounded">
+                                        <div class="h-full bg-emerald-500 rounded" style="width: 100%;"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-[10px] mb-1 text-neutral-400">
+                                        <span>Negosiasi / Penawaran</span>
+                                        <span>42 Prospek</span>
+                                    </div>
+                                    <div class="w-full h-1.5 bg-neutral-800 rounded">
+                                        <div class="h-full bg-teal-400 rounded" style="width: 42%;"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-[10px] mb-1 text-neutral-400">
+                                        <span>Kesepakatan Sukses (Won)</span>
+                                        <span>18 Klien</span>
+                                    </div>
+                                    <div class="w-full h-1.5 bg-neutral-800 rounded">
+                                        <div class="h-full bg-indigo-500 rounded" style="width: 18%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                case 'laundry':
+                    return `
+                        <img src="img/laundry.png" alt="Screenshot Sistem Kasir & Manajemen Laundry" class="w-full h-auto rounded-lg object-contain">
+                    `;
+                case 'sbiz':
+                    return `
+                        <img src="img/sbiz.png" alt="Screenshot E-Commerce Sbiz Portal" class="w-full h-auto rounded-lg object-contain">
+                    `;
+                case 'bahan-ajar':
+                    return `
+                        <img src="img/bahanajar.png" alt="Screenshot Aplikasi Bahan Ajar Digital" class="w-full h-auto rounded-lg object-contain">
+                    `;
+                case 'tes-online':
+                    return `
+                        <img src="img/testonline.png" alt="Screenshot Tes Online & Aplikasi USBK" class="w-full h-auto rounded-lg object-contain">
+                    `;
+                case 'profile-komunitas':
+                    return `
+                        <img src="img/komunitas.png" alt="Screenshot Rebranding Company Profile Komunitas" class="w-full h-auto rounded-lg object-contain">
+                    `;
+                case 'lpk-kemnaker':
+                    return `
+                        <img src="img/lpk.png" alt="Screenshot LPK Kemnaker" class="w-full h-auto rounded-lg object-contain">
+                    `;
+                case 'cms-sekolah':
+                    return `
+                        <img src="img/cms.png" alt="Screenshot CMS Website Sekolah" class="w-full h-auto rounded-lg object-contain">
+                    `;
+                default:
+                    return `<div class="text-neutral-400 font-sans text-xs">Pratinjau antarmuka sistem interaktif belum dikonfigurasi.</div>`;
+            }
+        }
+
+        function viewProjectDetails(key) {
+            const data = projectDetails[key];
+            if (!data) return;
+
+            const hasDocs = data.hasPreview !== false;
+            const isIllustration = key === 'crm';
+            const stackBadges = data.stack.map(st => `<span class="tag">${st}</span>`).join('');
+            const resultItems = (data.results || []).map(r => `<li class="flex gap-3"><span class="shrink-0 mt-0.5 w-5 h-5 rounded-full bg-soft text-accent flex items-center justify-center"><i data-lucide="check" class="w-3 h-3"></i></span><span>${r}</span></li>`).join('');
+
+            document.getElementById('project-modal-head').innerHTML = `
+                <p class="meta">${data.client}</p>
+                <h3 id="project-modal-title" class="mt-1.5 t-h3">${data.title}</h3>`;
+
+            document.getElementById('project-modal-body').innerHTML = `
+                <div data-mpane="info" class="space-y-6">
+                    <div class="space-y-2">
+                        <p class="text-xs font-medium text-muted">Tentang proyek</p>
+                        <p class="t-body">${data.desc}</p>
+                    </div>
+                    ${resultItems ? `
+                    <div class="space-y-3">
+                        <p class="text-xs font-medium text-muted">Hasil</p>
+                        <ul class="space-y-3 card-text">${resultItems}</ul>
+                    </div>` : ''}
+                    <div class="space-y-3">
+                        <p class="text-xs font-medium text-muted">Teknologi</p>
+                        <div class="flex flex-wrap gap-2">${stackBadges}</div>
+                    </div>
+                </div>
+
+                <div data-mpane="docs" class="hidden space-y-3">
+                    ${hasDocs ? `
+                    <div class="shot !shadow-none">
+                        <span class="shot-bar"><i></i><i></i><i></i></span>
+                        <div class="p-3 sm:p-4 bg-bg">${renderMockupHtml(key)}</div>
+                    </div>
+                    <p class="text-xs text-muted text-center">${isIllustration ? 'Ilustrasi tampilan sistem, bukan screenshot asli.' : 'Tampilan sistem.'}</p>` : `
+                    <div class="rounded-xl border border-dashed border-line py-14 px-6 text-center space-y-3">
+                        <span class="icon-box mx-auto"><i data-lucide="image-off" class="w-5 h-5"></i></span>
+                        <p class="font-medium">Dokumentasi belum tersedia</p>
+                        <p class="text-sm text-muted">Screenshot untuk proyek ini belum ditambahkan.</p>
+                    </div>`}
+                </div>`;
+
+            switchProjectTab('info');
+            document.getElementById('project-modal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+            lucide.createIcons();
+        }
+
+        function switchProjectTab(tab) {
+            document.querySelectorAll('.mtab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.mtab === tab)));
+            document.querySelectorAll('[data-mpane]').forEach(p => p.classList.toggle('hidden', p.dataset.mpane !== tab));
+            document.getElementById('project-modal-body').scrollTop = 0;
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !document.getElementById('project-modal').classList.contains('hidden')) closeProjectModal();
+        });
+
+        function closeProjectModal() {
+            document.getElementById('project-modal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        // Portfolio cards
+        const projectCards = [
+            { key: 'keuangan', type: 'web', label: 'Web App · Yii', client: 'YBM BRILiaN', title: 'Sistem Manajemen Keuangan Terpadu', desc: 'Mendigitalkan penyusunan RKAT, persetujuan pencairan berjenjang, petty cash, dan laporan pencairan dalam satu aplikasi.', tags: ['Yii', 'PostgreSQL'], img: 'fia.png' },
+            { key: 'akunting', type: 'web', label: 'Web App · CodeIgniter', client: 'YBM BRILiaN', title: 'Sistem Akunting & Pembukuan Kas', desc: 'Jurnal umum otomatis, buku besar, neraca lajur, hingga laporan laba rugi sesuai Standar Akuntansi Keuangan.', tags: ['CodeIgniter 4', 'MySQL'], img: 'simzaki.png' },
+            { key: 'hris', type: 'web', label: 'HRIS · Yii2', client: 'YBM BRILiaN', title: 'Sistem HRIS & Payroll Terintegrasi', desc: 'Absensi berbasis GPS, pengajuan cuti, penilaian KPI, dan perhitungan slip gaji otomatis dalam satu portal.', tags: ['Yii2', 'PostgreSQL'], img: 'hris.png' },
+            { key: 'nota-dinas', type: 'web', label: 'E-Office · Yii2', client: 'YBM BRILiaN', title: 'Sistem E-Office Nota Dinas', desc: 'Persuratan internal tanpa kertas: pembuatan nota dinas, memo, dan disposisi pimpinan berjenjang.', tags: ['Yii2', 'PostgreSQL'], img: 'notadinas.png' },
+            { key: 'inventaris', type: 'web', label: 'Web App · Laravel', client: 'YBM BRILiaN', title: 'Sistem Inventaris Barang End-to-End', desc: 'Pencatatan barang masuk dan keluar, kartu stok digital, serta laporan mutasi persediaan per kuartal.', tags: ['Laravel', 'MySQL'], img: 'inventory.png' },
+            { key: 'reservasi', type: 'web', label: 'Web App · Laravel', client: 'YBM BRILiaN', title: 'Sistem Reservasi Ruang Rapat', desc: 'Menggantikan booking manual dengan pengecekan jadwal bentrok dan persetujuan dari admin kantor.', tags: ['Laravel 10', 'Bootstrap'], img: 'bookingroom.png' },
+            { key: 'laundry', type: 'web', label: 'POS · Laravel', client: 'Freelance', title: 'Sistem Kasir & Manajemen Laundry', desc: 'Kasir laundry kiloan dan satuan, pelacakan proses cuci, keuangan harian, dan nota via WhatsApp API.', tags: ['Laravel 9', 'Tailwind CSS'], img: 'laundry.png' },
+            { key: 'crm', type: 'web', label: 'CRM · Laravel', client: 'Freelance', title: 'Sistem Manajemen CRM & Sales Pipeline', desc: 'Pelacakan prospek, jadwal tindak lanjut penawaran, email pemasaran otomatis, dan visualisasi penjualan.', tags: ['Laravel 10', 'Alpine.js'], icon: 'chart-no-axes-combined' },
+            { key: 'kontrakan', type: 'web', label: 'Web App · Laravel', client: 'Freelance', title: 'Sistem Manajemen Reservasi Kontrakan', desc: 'Data penyewa, ketersediaan unit, pembayaran sewa bulanan, serta laporan okupansi dan pendapatan.', tags: ['Laravel 10', 'MySQL'], icon: 'building-2' },
+            { key: 'lpk-kemnaker', type: 'web', label: 'Web App · Laravel', client: 'Janish Lintas Data', title: 'LPK Kemnaker', desc: 'Platform pesanan Kemnaker untuk jual beli kursus pelatihan dan informasi lowongan kerja.', tags: ['Laravel', 'MySQL'], img: 'lpk.png' },
+            { key: 'cms-sekolah', type: 'web', label: 'CMS · Laravel', client: 'Janish Lintas Data', title: 'CMS Website Sekolah', desc: 'Template CMS agar sekolah dapat mengelola konten, berita, galeri, dan profil tanpa menulis kode.', tags: ['Laravel', 'CMS'], img: 'cms.png' },
+            { key: 'tes-online', type: 'web', label: 'Maintenance · Laravel', client: 'Janish Lintas Data', title: 'Tes Online & Aplikasi USBK', desc: 'Penambahan fitur dan perbaikan bug penting agar platform ujian tetap cepat saat tes berlangsung.', tags: ['Laravel', 'Optimasi'], img: 'testonline.png' },
+            { key: 'profile-komunitas', type: 'uiux', label: 'UI/UX · Rebranding', client: 'Freelance', title: 'Rebranding Company Profile Komunitas', desc: 'Merancang ulang identitas visual dan company profile agar konsisten di kanal digital dan materi presentasi.', tags: ['Figma', 'Brand Identity'], img: 'komunitas.png' },
+            { key: 'sbiz', type: 'uiux', label: 'UI/UX · Business Analyst', client: 'Janish Lintas Data', title: 'E-Commerce Sbiz Portal', desc: 'Menganalisis alur bisnis perdagangan digital dan merancang antarmukanya di Figma.', tags: ['Figma', 'Wireframing'], img: 'sbiz.png' },
+            { key: 'bahan-ajar', type: 'uiux', label: 'UI/UX · Redesign', client: 'Janish Lintas Data', title: 'Aplikasi Bahan Ajar Digital', desc: 'Mendesain ulang aplikasi modul bahan ajar agar lebih modern dan mudah dipahami siswa.', tags: ['Figma', 'Redesign'], img: 'bahanajar.png' },
+        ];
+
+        const escHtml = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+
+        // Featured projects first
+        const projectOrder = ['keuangan', 'akunting', 'hris', 'nota-dinas', 'lpk-kemnaker', 'laundry', 'inventaris', 'reservasi', 'cms-sekolah', 'crm', 'tes-online', 'kontrakan', 'profile-komunitas', 'sbiz', 'bahan-ajar'];
+        projectCards.sort((a, b) => projectOrder.indexOf(a.key) - projectOrder.indexOf(b.key));
+
+        document.getElementById('portfolio-grid').innerHTML = projectCards.map(p => `
+            <button type="button" onclick="viewProjectDetails('${p.key}')" class="portfolio-item ${p.type} card card-hover group text-left p-5 sm:p-6 flex flex-col gap-4">
+                <span class="flex items-center justify-between gap-3">
+                    <span class="icon-box"><i data-lucide="${p.type === 'uiux' ? 'pen-tool' : 'code'}" class="w-5 h-5"></i></span>
+                    <span class="px-2.5 py-1 rounded-lg bg-surface border border-line text-xs font-medium text-muted">${escHtml(p.client)}</span>
+                </span>
+                <span class="block space-y-2">
+                    <span class="block meta">${escHtml(p.label)}</span>
+                    <span class="block card-title">${escHtml(p.title)}</span>
+                    <span class="block card-text">${escHtml(p.desc)}</span>
+                </span>
+                <span class="mt-auto pt-4 border-t border-line flex items-center justify-between gap-2">
+                    <span class="flex flex-wrap gap-1.5">${p.tags.map(t => `<span class="tag">${escHtml(t)}</span>`).join('')}</span>
+                    <span class="shrink-0 inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors group-hover:text-accent">Detail <i data-lucide="arrow-up-right" class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i></span>
+                </span>
+            </button>`).join('');
+
+        let portfolioFilter = 'all';
+        let portfolioExpanded = false;
+        const FEATURED_COUNT = 6;
+
+        function applyPortfolio() {
+            document.querySelectorAll('.ftab').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === portfolioFilter)));
+            document.querySelectorAll('.portfolio-item').forEach((item, i) => {
+                const match = portfolioFilter === 'all' || item.classList.contains(portfolioFilter);
+                const visible = match && (portfolioFilter !== 'all' || portfolioExpanded || i < FEATURED_COUNT);
+                item.style.display = visible ? '' : 'none';
+            });
+            const more = document.getElementById('more-projects');
+            more.style.display = portfolioFilter === 'all' ? '' : 'none';
+            more.textContent = portfolioExpanded ? 'Tampilkan lebih sedikit' : `Tampilkan semua ${projectCards.length} proyek`;
+        }
+        function filterPortfolio(category) { portfolioFilter = category; applyPortfolio(); }
+        function toggleMoreProjects() {
+            portfolioExpanded = !portfolioExpanded;
+            applyPortfolio();
+            if (!portfolioExpanded) document.getElementById('portofolio').scrollIntoView();
+        }
+        applyPortfolio();
+
+        // Experience: switch per company
+        const experiences = [
+            {
+                key: 'ybm', company: 'YBM BRILiaN', full: 'YBM BRILiaN (Lembaga Zakat BRI)', role: 'Website Developer', period: 'Jan 2024 – Sekarang',
+                summary: 'Mengembangkan dan memelihara sistem internal yang mendigitalkan proses keuangan, kepegawaian, dan administrasi lembaga.',
+                points: [
+                    'Membangun Sistem Manajemen Keuangan Terpadu (Yii): RKAT, pencairan berjenjang, petty cash, dan pelaporan keuangan real-time.',
+                    'Mengembangkan Sistem Akunting & Pembukuan Kas (CodeIgniter) dengan jurnal otomatis, buku besar, neraca lajur, hingga laporan laba rugi dan neraca.',
+                    'Membangun HRIS & Payroll Terintegrasi (Yii2): absensi, cuti, KPI, dan perhitungan slip gaji otomatis.',
+                    'Mendigitalkan persuratan internal lewat E-Office Nota Dinas (Yii2) dengan alur disposisi pimpinan berjenjang.',
+                    'Menggantikan proses manual dengan Sistem Reservasi Ruang Rapat dan Sistem Inventaris Barang (Laravel), lengkap dengan kartu stok otomatis dan laporan mutasi.',
+                    'Menangani maintenance, perbaikan bug rutin, dan penyusunan panduan sistem.'
+                ],
+                projects: [['keuangan', 'Manajemen Keuangan'], ['akunting', 'Akunting & Kas'], ['hris', 'HRIS & Payroll'], ['nota-dinas', 'E-Office Nota Dinas'], ['inventaris', 'Inventaris Barang'], ['reservasi', 'Reservasi Ruang Rapat']]
+            },
+            {
+                key: 'freelance', company: 'Freelance', full: 'Proyek mandiri untuk klien eksternal', role: 'Web Developer & UI/UX Designer', period: '2023 – Sekarang',
+                summary: 'Mengerjakan proyek untuk klien usaha dan komunitas, dari perancangan hingga sistem siap dipakai.',
+                points: [
+                    'Membangun Sistem Kasir & Manajemen Laundry (Laravel) dengan POS, pelacakan proses cuci, dan pengiriman nota via WhatsApp API.',
+                    'Mengembangkan Sistem CRM & Sales Pipeline (Laravel) dengan visualisasi sales funnel dan otomasi follow-up prospek.',
+                    'Membangun Sistem Manajemen Reservasi Kontrakan (Laravel) untuk booking kamar, pembayaran sewa, dan laporan okupansi.',
+                    'Merancang rebranding company profile komunitas: identitas visual, layout digital, dan panduan desain di Figma.'
+                ],
+                projects: [['laundry', 'Kasir Laundry'], ['crm', 'CRM & Sales Pipeline'], ['kontrakan', 'Reservasi Kontrakan'], ['profile-komunitas', 'Rebranding Komunitas']]
+            },
+            {
+                key: 'janish', company: 'Janish Lintas Data', full: 'PT Janish Lintas Data', role: 'Website Developer', period: 'Jul 2023 – Des 2023',
+                summary: 'Mengembangkan produk web untuk sektor pendidikan dan pemerintahan, sekaligus merangkap analis bisnis dan desainer UI/UX.',
+                points: [
+                    'Membangun CMS Website Sekolah (Laravel) agar sekolah dapat mengelola konten, berita, galeri, dan profil secara mandiri.',
+                    'Mengembangkan LPK Kemnaker, platform jual beli kursus pelatihan dan informasi lowongan kerja atas permintaan Kemnaker.',
+                    'Mengoptimalkan dan memperbaiki bug platform Tes Online & USBK agar stabil diakses ribuan siswa secara bersamaan.',
+                    'Berperan sebagai Business Analyst & UI/UX Designer untuk perencanaan E-Commerce Sbiz Portal.',
+                    'Mendesain ulang UI/UX Aplikasi Bahan Ajar Digital agar navigasi belajar siswa lebih mudah.'
+                ],
+                projects: [['cms-sekolah', 'CMS Website Sekolah'], ['lpk-kemnaker', 'LPK Kemnaker'], ['tes-online', 'Tes Online & USBK'], ['sbiz', 'Sbiz Portal'], ['bahan-ajar', 'Bahan Ajar Digital']]
+            },
+            {
+                key: 'fan', company: 'Fan Integrasi Teknologi', full: 'PT Fan Integrasi Teknologi', role: 'Backend Developer (Magang)', period: 'Jul 2022 – Des 2022',
+                summary: 'Pengalaman industri pertama saya, berfokus pada pengembangan backend dengan Laravel.',
+                points: [
+                    'Mengembangkan purwarupa aplikasi manajemen logistik barang dan pelacakan dokumen kantor dengan Laravel.',
+                    'Berlatih memimpin koordinasi harian tim dalam penugasan berskala kecil.'
+                ],
+                projects: []
+            }
+        ];
+
+        document.getElementById('exp-tabs').innerHTML = experiences.map(e => `
+            <button role="tab" onclick="switchExp('${e.key}')" data-exp="${e.key}" aria-selected="false" class="exp-tab">
+                <span class="block font-semibold tracking-tight">${escHtml(e.company)}</span>
+                <span class="block text-sm text-muted mt-0.5">${escHtml(e.role)}</span>
+                <span class="block text-xs text-muted mt-1.5">${escHtml(e.period)}</span>
+            </button>`).join('');
+
+        function switchExp(key) {
+            const e = experiences.find(x => x.key === key);
+            if (!e) return;
+            document.querySelectorAll('.exp-tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.exp === key)));
+            document.getElementById('exp-panel').innerHTML = `
+                <div class="exp-fade space-y-5 sm:space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                        <div>
+                            <h3 class="t-h3">${escHtml(e.role)}</h3>
+                            <p class="card-text mt-1">${escHtml(e.full)}</p>
+                        </div>
+                        <span class="shrink-0 w-fit px-3 py-1.5 rounded-lg bg-soft text-accent text-xs font-semibold">${escHtml(e.period)}</span>
+                    </div>
+                    <p class="t-body">${escHtml(e.summary)}</p>
+                    <ul class="space-y-3 card-text">
+                        ${e.points.map(pt => `<li class="flex gap-3"><span class="shrink-0 mt-0.5 w-5 h-5 rounded-full bg-soft text-accent flex items-center justify-center"><i data-lucide="check" class="w-3 h-3"></i></span><span>${escHtml(pt)}</span></li>`).join('')}
+                    </ul>
+                    ${e.projects.length ? `
+                    <div class="pt-6 border-t border-line space-y-3">
+                        <p class="text-xs font-medium text-muted">Proyek di sini</p>
+                        <div class="exp-links">
+                            ${e.projects.map(([k, n]) => `<button onclick="viewProjectDetails('${k}')" class="exp-link">${escHtml(n)} <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></button>`).join('')}
+                        </div>
+                    </div>` : ''}
+                </div>`;
+            if (window.lucide) lucide.createIcons();
+        }
+        switchExp('ybm');
+
+        // Reveal on scroll
+        if ('IntersectionObserver' in window) {
+            document.documentElement.classList.add('js');
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+            }, { threshold: 0.08 });
+            document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+        }
+
+        // Close mobile menu after choosing a link
+        document.querySelectorAll('#mobile-menu a').forEach(a => a.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden')));
+
+// Printable CV Modal Actions
+        function openCvModal() {
+            const modal = document.getElementById('cv-modal');
+            modal.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+            requestAnimationFrame(() => {
+                modal.scrollTop = 0;
+            });
+        }
+
+        function closeCvModal() {
+            document.getElementById('cv-modal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        function printCv() {
+            // Trigger standard browser print with specific print styles applied automatically
+            window.print();
+        }
+    </script>
+</body>
+</html>
